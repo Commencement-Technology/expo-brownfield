@@ -15,7 +15,6 @@ class MainActivity : ReactActivity() {
   
   // SWITCH MECHANISM: Comment/uncomment the line below to switch between React Native and Native app
   // Set to true to use Native Activity, false to use React Native
-  private val USE_NATIVE_APP = false
   
   override fun onCreate(savedInstanceState: Bundle?) {
     // Set the theme to AppTheme BEFORE onCreate to support
@@ -23,8 +22,11 @@ class MainActivity : ReactActivity() {
     // This is required for expo-splash-screen.
     setTheme(R.style.AppTheme);
     
-    // SWITCH MECHANISM: Check if we should use native app
-    if (USE_NATIVE_APP) {
+    // Check if this is a switch from native activity (has extra flag)
+    val switchToReact = intent.getBooleanExtra("SWITCH_TO_REACT", false)
+    
+    // SWITCH MECHANISM: Check if we should use native app (and not switching to React)
+    if (!switchToReact) {
       // Launch Native Activity instead of React Native
       val intent = Intent(this, NativeActivity::class.java)
       startActivity(intent)
