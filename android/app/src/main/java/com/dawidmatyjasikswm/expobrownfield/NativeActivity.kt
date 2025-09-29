@@ -20,7 +20,7 @@ class NativeActivity : Activity() {
         }
 
         val helloText = TextView(this).apply {
-            text = "Hello World"
+            text = "Native App"
             textSize = 24f
             setTextColor(Color.BLACK)
             gravity = Gravity.CENTER
